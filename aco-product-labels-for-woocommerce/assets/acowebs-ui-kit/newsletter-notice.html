@@ -23,9 +23,15 @@
     </div>
 
     <form class="acofb-panel" aria-labelledby="acofb-{prefix}-nl-title">
-      <div class="acofb-field">
-        <label class="acofb-label" for="acofb-{prefix}-nl-name">First name <span class="acofb-optional">(optional)</span></label>
-        <input class="acofb-input" type="text" id="acofb-{prefix}-nl-name" name="name" maxlength="255" autocomplete="given-name">
+      <div class="acofb-field-row">
+        <div class="acofb-field">
+          <label class="acofb-label" for="acofb-{prefix}-nl-name">First name <span class="acofb-optional">(optional)</span></label>
+          <input class="acofb-input" type="text" id="acofb-{prefix}-nl-name" name="name" maxlength="255" autocomplete="given-name">
+        </div>
+        <div class="acofb-field">
+          <label class="acofb-label" for="acofb-{prefix}-nl-phone">Phone <span class="acofb-optional">(optional)</span></label>
+          <input class="acofb-input" type="tel" id="acofb-{prefix}-nl-phone" name="phone" maxlength="40" autocomplete="tel">
+        </div>
       </div>
       <div class="acofb-field">
         <label class="acofb-label" for="acofb-{prefix}-nl-email">Email</label>

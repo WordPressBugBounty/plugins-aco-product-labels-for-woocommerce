@@ -128,6 +128,7 @@ class ACOPLW_Backend
             array( 'value' => "It's missing a feature I need", 'label' => __("It's missing a feature I need", $td), 'placeholder' => __('Which feature do you need?', $td) ),
             array( 'value' => 'It broke my site or conflicts with another plugin', 'label' => __('It broke my site or conflicts with another plugin', $td), 'placeholder' => __('What happened, and which plugin or theme conflicts?', $td) ),
             array( 'value' => 'I only needed it for a short time', 'label' => __('I only needed it for a short time', $td), 'placeholder' => __('Anything we could improve? (optional)', $td) ),
+            array( 'value' => 'Upgrading to Pro version', 'label' => __('Upgrading to Pro version', $td), 'placeholder' => '' ), // No details box.
             array( 'value' => 'Other', 'label' => __('Other', $td), 'placeholder' => __('Please tell us more.', $td) ),
         );
         ?>
@@ -151,17 +152,19 @@ class ACOPLW_Backend
                                 <div class="acofb-reason">
                                     <input class="acofb-radio" type="radio" id="acoplw-reason-<?php echo (int) $i; ?>" name="reason" value="<?php echo esc_attr( $reason['value'] ); ?>" required>
                                     <label class="acofb-reason-card" for="acoplw-reason-<?php echo (int) $i; ?>"><?php echo esc_html( $reason['label'] ); ?></label>
+                                    <?php if ( '' !== $reason['placeholder'] ) : ?>
                                     <div class="acofb-details">
                                         <label class="acofb-sr" for="acoplw-reason-details-<?php echo (int) $i; ?>"><?php esc_html_e('Details', $td); ?></label>
                                         <textarea class="acofb-textarea" id="acoplw-reason-details-<?php echo (int) $i; ?>" name="reason_details" rows="3" maxlength="5000" placeholder="<?php echo esc_attr( $reason['placeholder'] ); ?>"></textarea>
                                     </div>
+                                    <?php endif; ?>
                                 </div>
                             <?php endforeach; ?>
                         </fieldset>
 
                         <div class="acofb-contact">
-                            <input class="acofb-check" type="checkbox" id="acoplw-deactivation-consent" name="consent" value="1" checked>
-                            <label class="acofb-check-label" for="acoplw-deactivation-consent"><?php esc_html_e('Acowebs can contact me about this feedback', $td); ?></label>
+                            <input class="acofb-check" type="checkbox" id="acoplw-deactivation-consent" name="consent" value="1">
+                            <label class="acofb-check-label" for="acoplw-deactivation-consent"><?php esc_html_e('Acowebs can contact me about this feedback & offers', $td); ?></label>
                             <div class="acofb-contact-fields">
                                 <div class="acofb-field">
                                     <label class="acofb-label" for="acoplw-deactivation-name"><?php esc_html_e('Name', $td); ?></label>

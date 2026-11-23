@@ -648,7 +648,7 @@ class ACOPLW_Api
                 'badgeLabelColor'           => $label_options['badgeLabelColor'],
                 'badgeLabelColorHex'        => $label_options['badgeLabelColorHex'],
                 'fontSize'                  => $label_options['fontSize'],
-                'fontWeight'                => $label_options['fontWeight'],
+                'fontWeight'                => isset ( $label_options['fontWeight'] ) ? $label_options['fontWeight'] : '',
                 'lineHeight'                => $label_options['lineHeight'],
 
                 'badgeStyle'                => $style_options['badgeStyle'],
@@ -747,7 +747,7 @@ class ACOPLW_Api
                 'badgeColor'            => $style_options['badgeColor'],
 
                 'fontSize'              => $label_options['fontSize'],
-                'fontWeight'            => $label_options['fontWeight'],
+                'fontWeight'            => isset ( $label_options['fontWeight'] ) ? $label_options['fontWeight'] : '',
                 'lineHeight'            => $label_options['lineHeight'],
 
                 'badgeWidth'            => $style_options['badgeWidth'],
@@ -926,7 +926,11 @@ class ACOPLW_Api
         $params = $arg->get_params();
         // $search = $params['search'];
         $search = isset($params['search']) ? sanitize_text_field($params['search']) : '';
-        $results = $wpdb->get_results ( $wpdb->prepare( "SELECT post_title as label, ID as value, post_type as type FROM {$wpdb->prefix}posts WHERE post_type in ( 'acoplw_pt_products' ) AND post_status = 'publish' AND ( post_title LIKE '" . esc_sql ( $wpdb->esc_like ( $search ) ) . "%' OR post_title LIKE '%" . esc_sql ( $wpdb->esc_like ( $search ) ) . "%' OR post_title LIKE '%" . esc_sql ( $wpdb->esc_like ( $search ) ) . "' ) GROUP BY ID, post_title" ) );
+        $like    = '%' . $wpdb->esc_like( $search ) . '%';
+        $results = $wpdb->get_results( $wpdb->prepare(
+            "SELECT post_title as label, ID as value, post_type as type FROM {$wpdb->prefix}posts WHERE post_type IN ( 'acoplw_pt_products' ) AND post_status = 'publish' AND post_title LIKE %s GROUP BY ID, post_title",
+            $like
+        ) );
 
         foreach ( $results as $result ) { 
             // $result->value = (int)$result->value; 
@@ -952,11 +956,17 @@ class ACOPLW_Api
 
         if ( $skuSearch ) {
 
-            $results    = $wpdb->get_results ( $wpdb->prepare("SELECT post_title as label, ID as value, post_type as type FROM {$wpdb->prefix}posts pt LEFT JOIN {$wpdb->prefix}postmeta pm ON pt.ID = pm.post_id WHERE pm.meta_key='_sku' AND pm.meta_value LIKE '" . esc_sql ( $wpdb->esc_like ( $search ) ) . "%'" ));
+            $results    = $wpdb->get_results( $wpdb->prepare(
+                "SELECT post_title as label, ID as value, post_type as type FROM {$wpdb->prefix}posts pt LEFT JOIN {$wpdb->prefix}postmeta pm ON pt.ID = pm.post_id WHERE pm.meta_key = '_sku' AND pm.meta_value LIKE %s",
+                $wpdb->esc_like( $search ) . '%'
+            ) );
 
         } else {
 
-            $results    = $wpdb->get_results ( $wpdb->prepare("SELECT post_title as label, ID as value, post_type as type FROM {$wpdb->prefix}posts WHERE post_type in ( 'product' ) AND post_status in ( 'publish', 'draft' ) AND ( post_title LIKE '" . esc_sql ( $wpdb->esc_like ( $search ) ) . "%' OR post_title LIKE '%" . esc_sql ( $wpdb->esc_like ( $search ) ) . "%' OR post_title LIKE '%" . esc_sql ( $wpdb->esc_like ( $search ) ) . "' ) GROUP BY ID, post_title" ));
+            $results    = $wpdb->get_results( $wpdb->prepare(
+                "SELECT post_title as label, ID as value, post_type as type FROM {$wpdb->prefix}posts WHERE post_type IN ( 'product' ) AND post_status IN ( 'publish', 'draft' ) AND post_title LIKE %s GROUP BY ID, post_title",
+                '%' . $wpdb->esc_like( $search ) . '%'
+            ) );
 
         }
 
@@ -982,7 +992,11 @@ class ACOPLW_Api
         $search = isset($params['search']) ? sanitize_text_field($params['search']) : '';
         $tax = ( $params['tax'] == 'tag' ) ? 'product_tag' : 'product_cat';
 
-        $results = $wpdb->get_results ( $wpdb->prepare( "SELECT cat.term_id AS value, cat.name AS label FROM {$wpdb->prefix}terms cat LEFT JOIN {$wpdb->prefix}term_taxonomy cattax ON cat.term_id = cattax.term_id WHERE cattax.taxonomy = '" . $tax . "' AND ( cat.name LIKE '" . esc_sql ( $wpdb->esc_like ( $search ) ) . "%' OR cat.name LIKE '%" . esc_sql ( $wpdb->esc_like ( $search ) ) . "%' OR cat.name LIKE '%" . esc_sql ( $wpdb->esc_like ( $search ) ) . "' )" ));
+        $results = $wpdb->get_results( $wpdb->prepare(
+            "SELECT cat.term_id AS value, cat.name AS label FROM {$wpdb->prefix}terms cat LEFT JOIN {$wpdb->prefix}term_taxonomy cattax ON cat.term_id = cattax.term_id WHERE cattax.taxonomy = %s AND cat.name LIKE %s",
+            $tax,
+            '%' . $wpdb->esc_like( $search ) . '%'
+        ) );
 
         foreach ( $results as $result ) { 
             $result->value = (int)$result->value;

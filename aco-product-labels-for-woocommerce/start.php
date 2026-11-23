@@ -1,7 +1,7 @@
 <?php
 /*
  * Plugin Name: Acowebs Product Labels For Woocommerce
- * Version: 1.5.17
+ * Version: 1.5.18
  * Description: Product Labels For Woocommerce
  * Author: Acowebs
  * Author URI: http://acowebs.com
@@ -9,7 +9,7 @@
  * Tested up to: 7.1
  * Text Domain: aco-product-labels-for-woocommerce
  * WC requires at least: 4.9
- * WC tested up to: 11.2
+ * WC tested up to: 11.3
  * Requires Plugins: woocommerce
  */
 
@@ -18,7 +18,7 @@ define('ACOPLW_PRODUCT_LIST', 'acoplw_prod_list');
 define('ACOPLW_DP_PRODUCT_LIST', 'awdp_pt_products'); // Dynamic Pricing Product List
 define('ACOPLW_PRODUCTS', 'product'); // WC Products
 define('ACOPLW_TOKEN', 'acoplw');
-define('ACOPLW_VERSION', '1.5.17');
+define('ACOPLW_VERSION', '1.5.18');
 define('ACOPLW_FILE', __FILE__);
 define('ACOPLW_URL', plugin_dir_url(__FILE__));
 define('ACOPLW_PLUGIN_NAME', 'Product Labels For Woocommerce');
@@ -51,6 +51,14 @@ if (version_compare(PHP_VERSION, '7.1', '>=')) {
         'kit_dir'    => plugin_dir_path(__FILE__) . 'assets/acowebs-ui-kit/',
         'kit_url'    => plugin_dir_url(__FILE__) . 'assets/acowebs-ui-kit/',
     ));
+
+    // Tag this plugin's newsletter signups as "free" (sent as a meta field with the subscription).
+    add_filter('acowebs_feedback_optin_meta', function ($meta, $plugin) {
+        if (is_array($plugin) && isset($plugin['slug']) && ACOPLW_SLUG === $plugin['slug']) {
+            $meta['tag'] = ACOPLW_EDITION;
+        }
+        return $meta;
+    }, 10, 2);
 
     // Align the newsletter card with the other admin notices (same width and spacing). Outer box only:
     // the wrapper and the kit card each add a 20px right margin, so the card ended short of the others.

@@ -20,6 +20,7 @@
 		var form = overlay.querySelector( 'form' );
 		var sendBtn = overlay.querySelector( '[data-acofb-action="send"]' );
 		var consent = form.querySelector( 'input[name="consent"]' );
+		var contact = overlay.querySelector( '.acofb-contact' );
 		var contactInputs = form.querySelectorAll( 'input[name="name"], input[name="email"]' );
 		var deactivateUrl = '';
 		var opener = null;
@@ -42,6 +43,19 @@
 			for ( var i = 0; i < contactInputs.length; i++ ) {
 				contactInputs[ i ].disabled = ! consent.checked;
 			}
+			if ( consent.checked ) {
+				contact.classList.remove( 'acofb-contact--nudge' );
+			}
+		}
+
+		function nudgeContact() {
+			// Highlight the contact option while it is unticked; replay on every new reason.
+			if ( consent.checked ) {
+				return;
+			}
+			contact.classList.remove( 'acofb-contact--nudge' );
+			void contact.offsetWidth;
+			contact.classList.add( 'acofb-contact--nudge' );
 		}
 
 		function focusables() {
@@ -67,6 +81,7 @@
 			overlay.hidden = true;
 			document.removeEventListener( 'keydown', onKeydown );
 			form.reset();
+			contact.classList.remove( 'acofb-contact--nudge' );
 			syncContact();
 			if ( opener ) {
 				opener.focus();
@@ -120,6 +135,12 @@
 		} );
 
 		consent.addEventListener( 'change', syncContact );
+
+		form.addEventListener( 'change', function ( event ) {
+			if ( 'reason' === event.target.name ) {
+				nudgeContact();
+			}
+		} );
 
 		form.addEventListener( 'submit', function ( e ) {
 			e.preventDefault();
