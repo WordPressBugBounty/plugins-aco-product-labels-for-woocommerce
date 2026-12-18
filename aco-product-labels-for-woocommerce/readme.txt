@@ -5,8 +5,8 @@ Contributors: acowebs
 Donate link:
 Tags: Product Labels For WooCommerce, WooCommerce Labels, WooCommerce Badges, WooCommerce Sale Badges, Badges
 Requires at least: 4.9
-Tested up to: 7.1
-Stable tag: 1.5.18
+Tested up to: 7.2
+Stable tag: 1.5.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Create custom product labels and sale badges for WooCommerce products to highlig
 == Description ==
 WooCommerce Product labels (WooCommerce Sale Badges) helps to create product labels or product badges easily. This plugin provides an easy to use user interface to create custom product labels for woocommerce products. You can add labels to a set of selected products / categories or can replace default Woocommerce On Sale badges.
 
-[Try the Demo](http://plw-free.demo.acowebs.com/wp-admin/admin.php?page=acoplw_badges_ui#/) | [Documentation](https://acowebs.com/guideline/plugin-docs-faqs/woocommerce-product-labels/) | [<strong>PRO Version WITH UP TO 30% DISCOUNT</strong>](https://acowebs.com/woocommerce-product-labels/)
+[Try the Demo](http://plw-free.demo.acowebs.com/wp-admin/admin.php?page=acoplw_badges_ui#/) | [Documentation](https://acowebs.com/guideline/plugin-docs-faqs/woocommerce-product-labels/) | [<strong>PRO Version</strong>](https://acowebs.com/woocommerce-product-labels/)
 
 == HOW TO ADD BADGES FOR WOOCOMMERCE PRODUCT LABELS? ==
 
@@ -162,6 +162,9 @@ Yes, with Acowebs product labels for the Woocommerce plugin, you can set multipl
 
 
 == Changelog ==
+= 1.5.19 =
+* Support for WordPress 7.2
+* [Bug Fix]: PHP Warning fix
 = 1.5.18 =
 * Support for WordPress 7.1 and WooCommerce 11.3
 * Product /categery search fix

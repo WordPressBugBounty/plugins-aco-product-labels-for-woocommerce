@@ -403,11 +403,6 @@ class ACOPLW_Badge
                                 $saleperc = $acoplw_percentage.'%';
                             }
                         }
-
-                        if ( $acoplw_sale_price && $acoplw_regular_price ) {
-                            $acoplw_percentage = 100 - round ( ( $acoplw_sale_price / $acoplw_regular_price ) * 100, wc_get_price_decimals() );
-                            $saleperc = $acoplw_percentage.'%';
-                        }
                     }
                 }
 

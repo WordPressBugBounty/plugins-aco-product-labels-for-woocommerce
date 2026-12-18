@@ -1,3 +1,32 @@
+// Move listing badges into the product image container (jQuery positioning).
+// Re-run after AJAX pagination / filtering / load more replaces the products.
+function acoplwPositionListingBadges() {
+	var enableJQ = ( typeof acoplw_frontend_object !== 'undefined' && acoplw_frontend_object.enablejquery ) ? parseInt(acoplw_frontend_object.enablejquery) : 0;
+	if ( enableJQ == 1 ) {
+        jQuery('.acoplw-badge.acoplw-badge-listing-hide:not(.acoplw-jq-badge)').each( function (index) {
+            // let ImageContainerDiv = jQuery(this).parent().find('a img').closest('a');
+            let ImageContainerDiv = jQuery(this).parent().find('a img').parent();
+            let badgeCont = jQuery(this); 
+			// jQuery(badgeCont).removeClass('acoplw-badge-listing-hide').addClass('acoplw-jq-badge'); // removing acoplw-badge-listing-hide - loadmore plugin support
+			jQuery(badgeCont).addClass('acoplw-jq-badge'); // removing acoplw-badge-listing-hide - loadmore plugin support
+            jQuery(this).parent().find('a img').closest('a').addClass('acoplw-badgeOutter');
+            jQuery(badgeCont).detach().prependTo(jQuery(ImageContainerDiv));
+
+			// let badgeCont = jQuery(this); 
+			// if ( !jQuery(this).parent().is('.products') ) {  
+            // 	let ImageContainerDiv = jQuery(this).parent().find('a img').closest('a');
+            // 	jQuery(this).parent().find('a img').closest('a').addClass('acoplw-badgeOutter');
+            // 	jQuery(badgeCont).detach().prependTo(jQuery(ImageContainerDiv));
+            // } else { 
+            // 	badgeCont.removeClass('acoplw-badge-listing-hide');
+            //     badgeCont.find('span').removeClass('acoplw-badge-listing-hide');
+            // 	let ImageContainerDiv = jQuery(this).next('.product').find('img').parents('a').first();
+            // 	jQuery(badgeCont).detach().prependTo(jQuery(ImageContainerDiv));
+            // }
+        });
+    }
+}
+
 jQuery(window).on('load berocket_ajax_products_infinite_loaded',function () {
 	
 	var acoDivClass = acoplw_frontend_object.classname ? '.'+acoplw_frontend_object.classname : '.images';
@@ -70,29 +99,7 @@ jQuery(window).on('load berocket_ajax_products_infinite_loaded',function () {
     //     });
 	// }
 
-	if ( enableJQ == 1 ) {
-        jQuery('.acoplw-badge.acoplw-badge-listing-hide:not(.acoplw-jq-badge)').each( function (index) {
-            // let ImageContainerDiv = jQuery(this).parent().find('a img').closest('a');
-            let ImageContainerDiv = jQuery(this).parent().find('a img').parent();
-            let badgeCont = jQuery(this); 
-			// jQuery(badgeCont).removeClass('acoplw-badge-listing-hide').addClass('acoplw-jq-badge'); // removing acoplw-badge-listing-hide - loadmore plugin support
-			jQuery(badgeCont).addClass('acoplw-jq-badge'); // removing acoplw-badge-listing-hide - loadmore plugin support
-            jQuery(this).parent().find('a img').closest('a').addClass('acoplw-badgeOutter');
-            jQuery(badgeCont).detach().prependTo(jQuery(ImageContainerDiv));
-
-			// let badgeCont = jQuery(this); 
-			// if ( !jQuery(this).parent().is('.products') ) {  
-            // 	let ImageContainerDiv = jQuery(this).parent().find('a img').closest('a');
-            // 	jQuery(this).parent().find('a img').closest('a').addClass('acoplw-badgeOutter');
-            // 	jQuery(badgeCont).detach().prependTo(jQuery(ImageContainerDiv));
-            // } else { 
-            // 	badgeCont.removeClass('acoplw-badge-listing-hide');
-            //     badgeCont.find('span').removeClass('acoplw-badge-listing-hide');
-            // 	let ImageContainerDiv = jQuery(this).next('.product').find('img').parents('a').first();
-            // 	jQuery(badgeCont).detach().prependTo(jQuery(ImageContainerDiv));
-            // }
-        });
-    }
+	acoplwPositionListingBadges();
 
 	// Listing Page
 	// let listingBadge = jQuery('.acoplw-badge').not(acoDivClass+' .acoplw-badge');
@@ -159,4 +166,27 @@ jQuery(function ($) {
 		acoplwSetPercentage($els, function ($el) { return $el.attr('data-default'); });
 	});
 
+});
+
+// Re-position badges when products are loaded via AJAX (pagination, filters, load more)
+jQuery(function ($) {
+	if ( typeof acoplw_frontend_object === 'undefined' || parseInt(acoplw_frontend_object.enablejquery) !== 1 ) { return; }
+
+	var timer = null;
+	function schedule() {
+		clearTimeout(timer);
+		timer = setTimeout(acoplwPositionListingBadges, 50);
+	}
+
+	$(document).ajaxComplete(schedule);
+	$(document.body).on('yith_wcan_ajax_filtered facetwp-loaded berocket_ajax_products_loaded berocket_ajax_products_infinite_loaded updated_wc_div', schedule);
+	$(document).on('facetwp-loaded', schedule);
+
+	if ( window.MutationObserver ) {
+		new MutationObserver(function (mutations) {
+			for ( var i = 0; i < mutations.length; i++ ) {
+				if ( mutations[i].addedNodes.length ) { schedule(); return; }
+			}
+		}).observe(document.body, { childList: true, subtree: true });
+	}
 });
